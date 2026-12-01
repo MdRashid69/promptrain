@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Promptrain"
+  },
+  "appDesc": {
+    "message": "Queue prompts and generate images or videos one by one on Google Flow, with auto-download."
+  }
+}

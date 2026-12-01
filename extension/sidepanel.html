@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promptrain</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<div class="app">
+  <div class="topline"></div>
+
+  <header>
+    <img class="logo" src="icons/icon128.png" alt="">
+    <div class="titles"><h1>PROMPTRAIN</h1><span class="ver" id="ver"></span></div>
+    <label class="pill" title="Language">🌐<select id="lang" aria-label="Language"></select></label>
+    <button id="gear" class="iconBtn" title="Settings" aria-label="Settings">⚙️</button>
+  </header>
+
+  <div id="banner" class="banner"><i></i><span>…</span><button id="goFlow" class="goFlow hidden" data-i18n="goFlow"></button></div>
+
+  <div class="card toolbar">
+    <div class="seg">
+      <button class="pick" data-mode="image">🖼️ <span data-i18n="modeImage"></span></button>
+      <button class="pick" data-mode="video">🎬 <span data-i18n="modeVideo"></span></button>
+    </div>
+    <label class="switchRow charRow" data-i18n-title="charHint">
+      <span><b data-i18n="charLabel"></b><small data-i18n="charHint"></small></span>
+      <input id="charConsistency" type="checkbox" class="switch">
+    </label>
+  </div>
+
+  <div class="queueHead">
+    <span class="label" data-i18n="queueTitle"></span>
+    <b id="count" class="count"></b>
+    <span class="grow"></span>
+    <button id="importBtn" class="outline small" data-i18n-title="eachLine">⬆ <span data-i18n="uploadTxt"></span></button>
+    <button id="clearBtn" class="link" data-i18n="clear"></button>
+    <button id="editBtn" class="link hidden" data-i18n="editPrompts"></button>
+  </div>
+  <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+
+  <!-- the flexible middle: prompts while idle, live list while running -->
+  <div class="main">
+    <textarea id="prompts" data-i18n-ph="promptsPh"></textarea>
+    <ol id="queue" class="hidden"></ol>
+  </div>
+
+  <div id="progressBox" class="progressBox hidden">
+    <div class="progressTop"><b id="bigCount"></b><span id="summary"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+
+  <div class="settings">
+    <label class="card switchRow"><span data-i18n="autoDlShort"></span><input id="autoDownload" type="checkbox" class="switch" checked></label>
+    <label class="card switchRow"><span data-i18n="serialShort"></span><input id="serial" type="checkbox" class="switch" checked></label>
+    <div class="card field saveField">
+      <span class="label" data-i18n="folderTitle"></span>
+      <div class="box loc">
+        <select id="location" aria-label="Save location"></select>
+        <span class="slash">/</span>
+        <input id="folder" type="text" value="FlowImages" aria-label="Folder">
+      </div>
+    </div>
+    <div class="card field">
+      <span class="label" data-i18n="delayTitle"></span>
+      <div class="delay">
+        <div class="box"><input id="minDelay" type="number" min="0" value="5" aria-label="Min"><small data-i18n="sec"></small></div>
+        <span data-i18n="to"></span>
+        <div class="box"><input id="maxDelay" type="number" min="0" value="15" aria-label="Max"><small data-i18n="sec"></small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="start" class="startBtn" data-i18n="startGen"></button>
+    <button id="pause" class="pauseBtn hidden"></button>
+    <button id="stop" class="stopBtn" disabled data-i18n="stop"></button>
+  </div>
+</div>
+
+<!-- settings sheet -->
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheetBody">
+    <div class="sheetHead"><b>⚙️ <span data-i18n="more"></span></b><button id="closeSheet" class="iconBtn" aria-label="Close">✕</button></div>
+    <label class="switchRow line"><span data-i18n="agentCheck"></span><input id="agentCheck" type="checkbox" class="switch" checked></label>
+    <label class="switchRow line"><span data-i18n="retry"></span><input id="retry" type="checkbox" class="switch" checked></label>
+    <label class="switchRow line"><span data-i18n="realAlways"></span><input id="realAlways" type="checkbox" class="switch"></label>
+    <p class="sub" data-i18n="dbgNote"></p>
+    <label class="line col"><span data-i18n="timeout"></span><input id="timeout" type="number" min="30" value="180" class="plainInput"></label>
+
+    <h4 data-i18n="styleTitle"></h4>
+    <textarea id="styleText" class="styleBox" rows="2" data-i18n-ph="stylePh"></textarea>
+    <p class="sub" data-i18n="styleHint"></p>
+    <label class="switchRow line"><span data-i18n="sendTitles"></span><input id="sendTitles" type="checkbox" class="switch"></label>
+
+    <h4 data-i18n="charLabel"></h4>
+    <button id="testChars" class="outline small" data-i18n="testChars"></button>
+    <p id="charResult" class="sub"></p>
+
+    <h4 data-i18n="fixTitle"></h4>
+    <div class="teach"><button id="teachInput" class="outline small" data-i18n="teachInput"></button><span id="taughtInput" class="sub"></span></div>
+    <div class="teach"><button id="teachButton" class="outline small" data-i18n="teachButton"></button><span id="taughtButton" class="sub"></span></div>
+    <div class="btnRow">
+      <button id="testBtn" class="outline small" data-i18n="test"></button>
+      <button id="resetBtn" class="outline small" data-i18n="reset"></button>
+      <button id="diagBtn" class="outline small" data-i18n="diagnose"></button>
+    </div>
+    <p id="testResult" class="sub"></p>
+
+    <h4 data-i18n="reportTitle"></h4>
+    <button id="exportBtn" class="outline small" disabled>📄 <span data-i18n="exportLog"></span></button>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

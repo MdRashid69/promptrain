@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Promptrain"
+  },
+  "appDesc": {
+    "message": "Mettez des prompts en file et générez images ou vidéos une par une sur Google Flow, avec téléchargement auto."
+  }
+}
